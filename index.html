@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rétro-Festival d’Oignies – 22 mai 2027</title>
+<meta name="claude:search" content="Site vitrine du Rétro-Festival d’Oignies, un événement gratuit inspiré des années 1950 à 1980, le samedi 22 mai 2027 à la salle Robespierre. On y trouve le programme, les exposants, les infos pratiques et un formulaire de contact pour devenir exposant. Style vintage brun, rose et bordeaux, proche d’une affiche de festival.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbefe2; --surface:#f6dcc6; --ink:#3d2314; --muted:#6f5443;
+  --brown:#4a2c1a; --rose:#d9928a; --wine:#6e0f1e; --on-dark:#fbefe2;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#22130b; --surface:#33200f; --ink:#f6e4d3; --muted:#c9ab95; --brown:#150b05; --wine:#e58f98; --on-dark:#fbefe2;}
+}
+:root[data-theme="dark"]{--bg:#22130b; --surface:#33200f; --ink:#f6e4d3; --muted:#c9ab95; --brown:#150b05; --wine:#e58f98; --on-dark:#fbefe2;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "DM Sans",system-ui,sans-serif}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h3{margin:0 0 .3rem;font-size:1.1rem}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:var(--wine)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+section{padding:3.5rem 0}
+h2{font-size:clamp(1.9rem,6vw,2.6rem);color:var(--wine);margin-bottom:1.25rem}
+
+/* Barre de navigation */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--brown);color:var(--on-dark)}
+nav .wrap{display:flex;gap:1.1rem;overflow-x:auto;padding-top:.7rem;padding-bottom:.7rem;white-space:nowrap}
+nav a{color:var(--on-dark);text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--rose)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--brown);z-index:10}
+
+/* Accueil : le grand titre est l'élément mémorable */
+.hero{background:var(--brown);color:var(--on-dark);padding:3rem 0 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(3.4rem,17vw,8rem);color:var(--rose);transform:rotate(-3deg);margin:.5rem 0 0;text-shadow:4px 4px 0 var(--wine)}
+.hero h1 span{display:block;color:var(--on-dark);margin-left:8%}
+.hero .when{font-size:1.25rem;margin:1.8rem 0 .3rem;font-weight:700}
+.hero .where{margin:0 0 1.5rem;opacity:.9}
+.btn{display:inline-block;background:var(--rose);color:#3d1410;font-weight:700;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px;border:0;font:700 1rem "DM Sans",sans-serif;cursor:pointer}
+.btn:hover{background:#e8a8a0}
+.btn.ghost{background:transparent;color:var(--on-dark);border:2px solid var(--rose);margin-left:.5rem}
+.checker{height:28px;margin-top:3rem;background:repeating-conic-gradient(var(--on-dark) 0 25%,var(--brown) 0 50%) 0 0/28px 28px}
+
+/* Contenu */
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.box{background:var(--surface);border-radius:18px 18px 4px 18px;padding:1.2rem 1.3rem}
+.box p{margin:0;color:var(--muted);font-size:.98rem}
+.alt{background:var(--surface)}
+.alt .box{background:var(--bg)}
+.tag{display:inline-block;font-size:.82rem;font-weight:700;padding:.1rem .6rem;border-radius:999px;margin-bottom:.4rem}
+.ok{background:#bfe3b4;color:#14340c}
+.wait{background:var(--rose);color:#3d1410}
+.facts{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0;padding:0;list-style:none}
+.facts b{display:block;font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:1.4rem;color:var(--wine)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;min-width:420px;width:100%}
+td,th{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--rose)}
+
+/* Formulaire */
+form{display:grid;gap:.8rem;max-width:520px}
+label{font-weight:500;display:grid;gap:.25rem}
+input,textarea{font:inherit;padding:.7rem .8rem;border:2px solid var(--rose);border-radius:10px;background:var(--bg);color:var(--ink)}
+.msg{font-weight:500;color:var(--wine);min-height:1.5rem}
+footer{background:var(--brown);color:var(--on-dark);padding:2rem 0 2.5rem;font-size:.95rem}
+footer a{color:var(--rose)}
+footer p{margin:0 0 .4rem}
+@media (prefers-reduced-motion:no-preference){.hero h1{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}}
+@keyframes pop{from{transform:rotate(-10deg) scale(.7);opacity:0}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigation">
+  <div class="wrap">
+    <a href="#programme">Programme</a>
+    <a href="#exposants">Exposants</a>
+    <a href="#infos">Infos pratiques</a>
+    <a href="#participer">Participer</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ============ ACCUEIL ============ -->
+<header class="hero">
+  <div class="wrap">
+    <p style="margin:0;font-weight:500">Une journée dans les années 1950 à 1980</p>
+    <h1>Rétro<span>Festival</span></h1>
+    <p class="when">Samedi 22 mai 2027, de 11 h à 20 h</p>
+    <p class="where">Salle Robespierre, Oignies (62590) · Entrée gratuite</p>
+    <a class="btn" href="#programme">Voir le programme</a>
+    <a class="btn ghost" href="#participer">Devenir exposant</a>
+  </div>
+  <div class="checker" aria-hidden="true"></div>
+</header>
+
+<!-- ============ PROGRAMME ============ -->
+<section id="programme">
+  <div class="wrap">
+    <h2>Au programme</h2>
+    <p>Voitures de collection, stands vintage, musique et animations : il y en a pour toutes les générations. Le programme précis sera mis à jour au fil des confirmations.</p>
+    <div class="grid">
+      <!-- Pour modifier : changez le titre (h3) et le texte (p) de chaque bloc -->
+      <div class="box"><h3>Exposition de voitures anciennes</h3><p>Des modèles de collection à admirer, avec leurs propriétaires. Vote du public pour la voiture préférée.</p></div>
+      <div class="box"><h3>Village vintage</h3><p>Une quinzaine d’exposants visés : friperies, vinyles, objets de collection, décoration d’époque.</p></div>
+      <div class="box"><h3>Musique</h3><p>Les tubes des décennies rétro toute la journée et, si possible, un concert en fin de journée.</p></div>
+      <div class="box"><h3>Danses rétro</h3><p>Initiation au rock, au swing ou au disco, selon les intervenants disponibles.</p></div>
+      <div class="box"><h3>Atelier tote bags</h3><p>On décore son sac avec des pochoirs et de la peinture textile. Petite participation de 1 à 2 €.</p></div>
+      <div class="box"><h3>Coin photo</h3><p>Un décor vintage et une photo instantanée à emporter en souvenir.</p></div>
+      <div class="box"><h3>Jeux d’arcade et rétrogaming</h3><p>Un espace dédié si nous obtenons le matériel. C’était l’activité la plus demandée dans notre enquête.</p></div>
+      <div class="box"><h3>Buvette et petite restauration</h3><p>Boissons, sandwichs, hot-dogs, crêpes et barbe à papa sur place.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPOSANTS ============ -->
+<section id="exposants" class="alt">
+  <div class="wrap">
+    <h2>Exposants et partenaires</h2>
+    <p>Voici où nous en sommes. Les stands marqués « en discussion » ne sont pas encore confirmés.</p>
+    <div class="grid">
+      <!-- Pour ajouter un exposant : copiez un bloc. Classe "ok" = confirmé, "wait" = en discussion -->
+      <div class="box"><span class="tag ok">Confirmé</span><h3>Ent’Raid et Partage</h3><p>Association de Dechy : gravures et découpes laser sur bois, goodies et badges personnalisés.</p></div>
+      <div class="box"><span class="tag ok">Confirmé</span><h3>Vintage Auto Rétro</h3><p>Association de passionnés de voitures anciennes. Nombre de véhicules à préciser.</p></div>
+      <div class="box"><span class="tag wait">En discussion</span><h3>Friperies et disquaires</h3><p>Plusieurs boutiques de la région ont été contactées. Réponses en attente.</p></div>
+      <div class="box"><span class="tag wait">En discussion</span><h3>Rétrogaming</h3><p>Des collectionneurs de flippers et de bornes d’arcade sont à l’étude.</p></div>
+    </div>
+    <h3 style="margin-top:2rem">Ils nous soutiennent</h3>
+    <p>Mairie d’Oignies · Chérie FM · IUT de Lens, Université d’Artois</p>
+  </div>
+</section>
+
+<!-- ============ INFOS PRATIQUES ============ -->
+<section id="infos">
+  <div class="wrap">
+    <h2>Infos pratiques</h2>
+    <ul class="facts">
+      <li><b>22 mai 2027</b>Samedi, de 11 h à 20 h</li>
+      <li><b>Salle Robespierre</b>Oignies, avec un espace extérieur</li>
+      <li><b>Gratuit</b>Entrée libre pour tous</li>
+      <li><b>Environ 450</b>Visiteurs attendus</li>
+    </ul>
+    <p style="margin-top:1.5rem">Le festival est organisé par six étudiants de première année du BUT Techniques de Commercialisation de l’IUT de Lens : Thalia, Elyne, Melvina, Thibault, Anis et Sita.</p>
+  </div>
+</section>
+
+<!-- ============ PARTICIPER ============ -->
+<section id="participer" class="alt">
+  <div class="wrap">
+    <h2>Devenir exposant ou partenaire</h2>
+    <p>Vous vendez ou collectionnez du vintage ? Venez présenter vos produits à un public curieux et rencontrer d’autres passionnés.</p>
+    <div class="scroll">
+      <table>
+        <tr><th>Formule</th><th>Tarif</th></tr>
+        <tr><td>1 table</td><td>25 €</td></tr>
+        <tr><td>2 tables</td><td>35 €</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:1.2rem">Vous voulez aider autrement ? Nous acceptons les prêts de matériel (machine à barbe à papa, crêpière, décoration vintage), les produits alimentaires, les lots pour une tombola ou un soutien financier libre. Aucun montant minimum.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <h2>Nous écrire</h2>
+    <p>Ce formulaire ouvre votre application mail avec le message déjà rédigé.</p>
+    <form id="f">
+      <label>Votre nom<input name="nom" required autocomplete="name"></label>
+      <label>Votre structure (facultatif)<input name="structure"></label>
+      <label>Votre message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Préparer l’e-mail</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Rétro-Festival d’Oignies</strong> · Samedi 22 mai 2027</p>
+    <p>E-mail : <a href="mailto:retrofestival2027@gmail.com">retrofestival2027@gmail.com</a></p>
+    <p>Instagram : <a href="https://www.instagram.com/retro.festival27" rel="noopener">@retro.festival27</a></p>
+    <p>Projet étudiant, BUT Techniques de Commercialisation, IUT de Lens.</p>
+  </div>
+</footer>
+
+<script>
+// Pour changer l'adresse de contact, modifiez cette ligne.
+var EMAIL = "retrofestival2027@gmail.com";
+document.getElementById("f").addEventListener("submit", function(e){
+  e.preventDefault();
+  var d = new FormData(e.target);
+  var subject = "Rétro-Festival 2027 – message de " + d.get("nom");
+  var body = d.get("message") + "\n\n" + d.get("nom") + (d.get("structure") ? " (" + d.get("structure") + ")" : "");
+  document.getElementById("msg").textContent = "Votre application mail va s’ouvrir.";
+  window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
